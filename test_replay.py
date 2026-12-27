@@ -148,6 +148,11 @@ class Part2Test(unittest.TestCase):
             self.assertNotIn("2021-01-28", [load["version_date"] for load in loads])
         self.assertEqual(self.last(kev, "ignore"), (3, 3, 2))
 
+    def test_long_field_is_valid(self):
+        data = f"cveID,note\nX-1,{'a' * 200_000}\n".encode()
+        _, rows = replay.read_csv(data, "cveID")
+        self.assertEqual(len(rows[0][1]), 200_000)
+
     def test_column_absent_from_one_file_is_left_out(self):
         self.files[3] = [row.rsplit(",", 1)[0] for row in self.files[3]]
         self.fetch()

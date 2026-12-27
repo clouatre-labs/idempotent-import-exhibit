@@ -27,6 +27,7 @@ REGISTRIES = {
     "kev": {"id": "cveID", "sync_key": ["cveID"]},
 }
 RANSOMWARE = "knownRansomwareCampaignUse"
+csv.field_size_limit(2**31 - 1)  # The default would reject a valid long field.
 
 
 class RejectedFile(ValueError):

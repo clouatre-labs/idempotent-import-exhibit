@@ -15,7 +15,7 @@ Loading an unchanged file a second time leaves every strategy where it was. What
 | 1 | Permits and exemptions in force, Office de la protection du consommateur (OPC), Quebec | 9, from 2024-02-14 to 2026-12-27 | CC BY 4.0 |
 | 2 | Known Exploited Vulnerabilities catalog (KEV), CISA | 24, from January 2025 to December 2026 | CC0 |
 
-- **OPC.** The portal returns the current file for any date in the URL, so a past version exists only if someone captured it. Eight versions come from the Internet Archive and one from the portal. Each is dated by its `Last-Modified` date. The files are unmodified apart from compression.
+- **OPC.** The portal returns the current file for any date in the URL, so a past version exists only if someone captured it. Eight versions come from the Internet Archive and one from the portal. The archived files are dated by their `Last-Modified` header, the portal file by the last-modified date in the portal metadata. The files are unmodified apart from compression.
 - **OPC key.** The permit number is not a unique key. The 2026-12-27 file has 10,152 rows and 9,435 distinct permits, because one permit covers up to 76 establishments.
 - **KEV.** The versions are commits of `cisagov/kev-data`. The rule is: the last commit of each UTC month that touches `known_exploited_vulnerabilities.csv`, from January 2025 (`49c9495366c4e9b9abc9db85f91657d8bb9a0be2`) to December 2026 (`2907ab2297f5f3350e92cc0e1359bcc703371a57`). This gives 24 versions, listed in [data/kev-versions.txt](data/kev-versions.txt). A later December commit does not change the list.
 
@@ -29,8 +29,8 @@ Loading an unchanged file a second time leaves every strategy where it was. What
 | `snapshot` | delete all, insert all | none | none |
 
 - Each strategy has its own database. Each file loads in one transaction, in file order.
-- When a key repeats, `ignore` keeps the first row and `upsert` keeps the last.
-- Files are read as UTF-8, with any byte-order mark removed. Every column is stored as text.
+- When a key repeats, `ignore` keeps the first row and `upsert` and `sync` keep the last.
+- Files are read as UTF-8, with any byte-order mark removed. Every column is stored as text, and values are stored and compared exactly as read, without trimming.
 - An empty value is stored as `''`, because NULL values defeat a UNIQUE index.
 
 ## Metrics
