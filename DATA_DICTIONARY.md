@@ -8,12 +8,12 @@
 |---|---|
 | `opc-YYYY-MM-DD.csv.gz` | One version of the OPC list, dated by its last-modified date (HTTP header for archived files, portal metadata for 2026-12-27). Unmodified apart from compression |
 | `kev-versions.txt` | The 24 registered commits, one per line: commit time in UTC, then commit hash |
-| `kev-YYYY-MM-DD.csv.gz` | One version of the KEV catalog, dated by its commit. Absent until Part 2 is run |
+| `kev-YYYY-MM-DD.csv.gz` | One version of the KEV catalog, dated by its commit. Unmodified apart from compression |
 | `manifest.json` | Origin, hash and row count of every file above |
 
 ## data/manifest.json
 
-`opc` and `kev` are lists in load order. `kev` is absent until Part 2 is run. `kev_versions` is one entry for `kev-versions.txt`, with `file`, `url`, `sha256` and `rows`.
+`opc` and `kev` are lists in load order. `kev_versions` is one entry for `kev-versions.txt`, with `file`, `url`, `sha256` and `rows`.
 
 | Field | Type | Description |
 |---|---|---|
@@ -33,7 +33,7 @@ gunzip -c data/<file> | shasum -a 256
 
 ## results/analysis.json
 
-`replay.py` writes this file. It has one object per registry: `opc`, and `kev` once Part 2 is run.
+`replay.py` writes this file. It has one object per registry: `opc` and `kev`.
 
 | Field | Type | Description |
 |---|---|---|

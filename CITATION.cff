@@ -1,27 +1,28 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it using the metadata below."
 type: dataset
-title: "Idempotent Import Exhibit: does the database match the source after an import that raises no error?"
+title: "Idempotent Import Exhibit: only imports that also delete absent rows still match a registry after it changes"
 authors:
   - family-names: "Clouâtre"
     given-names: "Hugues"
     orcid: "https://orcid.org/0009-0002-4291-1999"
     affiliation: "Université de Bordeaux"
 repository-code: https://github.com/clouatre-labs/idempotent-import-exhibit
-doi: 10.5281/zenodo.25695151
+doi: 10.5281/zenodo.25695150
 license: Apache-2.0
 date-released: "2026-12-27"
-version: "0.1.0"
+version: "1.0.0"
 abstract: >
   Four import strategies replay past versions of two public registries. After
   each load, the study counts the rows that are missing, stale or no longer
   listed. Part 1 is exploratory and uses nine versions of the Quebec list of
-  permits and exemptions in force. Part 2 is registered in this version and has
-  not been run: it will use 24 versions of the CISA Known Exploited
-  Vulnerabilities catalog. Code and documentation are under Apache-2.0. The
-  permit data is from the Office de la protection du consommateur, via Données
-  Québec, under CC BY 4.0. The catalog is CC0 and is not included in this
-  version.
+  permits and exemptions in force. Part 2 is confirmatory and uses 24 versions
+  of the CISA Known Exploited Vulnerabilities catalog, downloaded after the
+  protocol was archived. After the last version of both registries, only the
+  two strategies that also delete absent rows match the source. Code and
+  documentation are under Apache-2.0. The permit data is from the Office de la
+  protection du consommateur, via Données Québec, under CC BY 4.0. The catalog
+  is CC0.
 keywords:
   - idempotency
   - data-import
