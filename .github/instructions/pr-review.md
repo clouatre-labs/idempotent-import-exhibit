@@ -23,23 +23,13 @@ Review only what the PR changes. Do not flag issues in files the PR does not tou
 
 ## Source code
 
-<!-- Replace this section with rules for your project's primary language. -->
-<!-- Keep the example below, or adapt it for Python, TypeScript, Go, etc. -->
-
-- Do not flag `.unwrap()` in test code; it is acceptable there.
-- Do not suggest adding dependencies without a justification visible in the diff.
-- Do not comment on style that the project's formatter or linter (e.g., `cargo fmt`,
-  `cargo clippy`) would catch automatically; those are enforced by CI.
+- Runtime code uses the Python standard library only; flag any new default dependency.
+- Flag any SQL that is not in one transaction, uses `INSERT OR IGNORE`, or omits the conflict target.
+- Flag any change to `METHODOLOGY.md` or `data/kev-versions.txt` that is not reported as a deviation.
+- Do not comment on style that `ruff` would catch automatically.
 
 ## General
 
 - One comment per distinct issue; do not duplicate findings across multiple inline comments.
 - Prefer a suggestion block over describing the problem when the fix is unambiguous.
 - If you have no findings, say so. Do not invent issues to appear thorough.
-
-## Adopter Notes
-
-Replace the
-**Source code** section above with rules specific to your project's language and
-toolchain. Add additional sections (Testing, Dependencies, Security) as needed.
-Keep instructions concise: prefer short imperative rules over long paragraphs.

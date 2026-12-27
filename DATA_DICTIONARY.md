@@ -1,57 +1,57 @@
 # Data Dictionary
 
-This document defines the schema and field meanings for experiment data files in this repository. `validate_schema.py` enforces the required fields below; run `uv run python validate_schema.py` before every PR that touches `experiments/`.
+`validate_schema.py` enforces the two JSON formats below. Run `uv run python validate_schema.py` before every pull request.
 
-## Layout
+## data/
 
-Each experiment directory `experiments/<slug>/` contains:
+| File | Content |
+|---|---|
+| `opc-YYYY-MM-DD.csv.gz` | One version of the OPC list, dated by its `Last-Modified` date. Unmodified apart from compression |
+| `kev-versions.txt` | The 24 registered commits, one per line: commit time in UTC, then commit hash |
+| `kev-YYYY-MM-DD.csv.gz` | One version of the KEV catalog, dated by its commit. Absent until Part 2 is run |
+| `manifest.json` | Origin, hash and row count of every file above |
 
-- `analysis.json`: run metadata, message counts, and evaluation scores (schema below)
-- `scores.json`: per-criterion rubric scores with justifications
-- `protocol.md`, `runner-prompt.md`, `scorer-prompt.md`: pre-registration artifacts
-- `sessions/`: raw session logs or database exports
+## data/manifest.json
 
-## analysis.json
+`opc` and `kev` are lists in load order. `kev` is absent until Part 2 is run. `kev_versions` is one entry for `kev-versions.txt`, with `file`, `url`, `sha256` and `rows`.
 
-### Top-level schema
+| Field | Type | Description |
+|---|---|---|
+| `file` | string | File name in `data/` |
+| `url` | string | Download address |
+| `version_date` | string | YYYY-MM-DD |
+| `sha256` | string | SHA-256 of the decompressed file |
+| `rows` | integer or null | Data rows, without the header and blank lines; null if a KEV file is rejected |
+| `commit` | string | KEV only: commit hash in `cisagov/kev-data` |
+| `retrieved_at` | string | KEV only: download time in UTC |
 
-| Field | Type | Nullable | Description |
-|-------|------|----------|-------------|
-| `experiment` | string | no | Experiment slug, matches the directory name |
-| `schema_version` | string | no | Version of this schema the record conforms to |
-| `title` | string | no | Human-readable experiment title |
-| `issue` | string \| null | yes | Target issue or task reference |
-| `date` | string | no | Experiment date (YYYY-MM-DD) |
-| `model` | string | no | Model identifier under test |
-| `n_per_group` | integer | no | Number of runs per group |
-| `control_condition` | string | no | Description of the control condition |
-| `treatment_condition` | string | no | Description of the treatment condition |
-| `rubric_version` | string | no | Rubric identifier used for scoring |
-| `orchestrator_session` | string \| null | yes | Orchestrator session reference, if any |
-| `repo_head` | string | no | Repository commit at run time |
-| `experiment_start` | string | no | ISO 8601 timestamp with UTC offset of first run |
-| `experiment_end` | string | no | ISO 8601 timestamp with UTC offset of last run |
-| `analyzed_at` | string | no | ISO 8601 timestamp with UTC offset of analysis |
-| `runs` | object | no | Map of run ID to run record |
-| `scores` | object | no | Scoring summary keyed by run ID |
-| `statistical_test` | string | no | Pre-registered statistical test name |
-| `conclusion` | string | no | Result summary |
-| `pre_acknowledged_limitations` | array | no | Limitations stated before analysis |
+The hash covers the decompressed file, so it can be compared with the source:
 
-### Run record schema
+```bash
+gunzip -c data/<file> | shasum -a 256
+```
 
-| Field | Type | Nullable | Description |
-|-------|------|----------|-------------|
-| `group` | string | no | `control` or `treatment` |
-| `session_id` | string | no | Session identifier from the run harness |
-| `messages` | integer | no | Message count in the session |
-| `input_tokens` | integer | no | Accumulated input tokens |
-| `output_tokens` | integer | no | Accumulated output tokens |
-| `total_tokens` | integer | no | Sum of input and output tokens |
-| `wall_clock_seconds` | number | no | Elapsed wall-clock seconds |
-| `bytes` | integer \| null | yes | Session byte size, if recorded |
-| `note` | string \| null | yes | Optional note (e.g. failure reason) |
+## results/analysis.json
 
-## scores.json
+`replay.py` writes this file. It has one object per registry: `opc`, and `kev` once Part 2 is run.
 
-Free-form per-criterion scoring keyed by run ID; each entry SHOULD include the score value, per-criterion results, and scorer justifications.
+| Field | Type | Description |
+|---|---|---|
+| `columns` | array | Columns loaded: those present in every accepted file |
+| `columns_excluded` | array | Columns absent from at least one accepted file |
+| `versions` | array | Per accepted file: `version_date`, `rows`, `distinct_ids` (distinct permits or CVEs) |
+| `runs` | object | Run name, then strategy, then one score per load |
+| `rejected` | array | KEV only: `version_date` and `reason` of each rejected file |
+| `ignore_outdated_ransomware_cves` | integer or null | KEV only: see rule 3 in [METHODOLOGY.md](METHODOLOGY.md); null if not measurable |
+
+OPC runs are `one_file`, `last_pair` and `all_versions`. KEV has `all_versions` only. Strategies are `ignore`, `upsert`, `sync` and `snapshot`.
+
+Each score has these fields:
+
+| Field | Type | Description |
+|---|---|---|
+| `version_date` | string | File just loaded |
+| `rows` | integer | Rows in the database |
+| `missing` | integer | Rows in the source, not in the database |
+| `stale` | integer | Rows in the database, not in the source, entry still listed |
+| `delisted` | integer | Rows in the database, entry no longer listed |
