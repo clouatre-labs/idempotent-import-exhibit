@@ -1,31 +1,54 @@
 {
-  "title": "{{TITLE}}",
-  "description": "TODO: One-paragraph description of the dataset and associated experiments. Replace this placeholder before first release.",
+  "title": "Idempotent Import Exhibit: does the database match the source after an import that raises no error?",
+  "description": "<p><strong>After an import that raises no error, does the database match the source? This study replays past versions of two public registries through four import strategies and counts the rows that are missing, stale or no longer listed.</strong> Part 1 is complete. Part 2 is registered in this version and has not been run.</p><h3>Design</h3><p>The strategies are SQL statements run with SQLite: <code>ignore</code> keeps the existing row, <code>upsert</code> overwrites it, <code>sync</code> upserts and then deletes the rows whose key is absent from the source, and <code>snapshot</code> deletes all rows and inserts the file. Full rows are compared as multisets after each load. Part 1 is exploratory: nine versions, from 2024-02-14 to 2026-12-27, of the Quebec list of permits and exemptions in force. Part 2 is confirmatory: 24 monthly versions, from January 2025 to December 2026, of the CISA Known Exploited Vulnerabilities (KEV) catalog. The hypotheses, the decision rules and the 24 commits are fixed in <code>METHODOLOGY.md</code> and <code>data/kev-versions.txt</code> before any KEV file is downloaded.</p><h3>Results</h3><p>Part 1, after the nine versions, against a last file of 10,152 rows: <code>ignore</code> leaves 3,043 rows missing, 2,326 stale and 2,574 delisted; <code>upsert</code> leaves 717 missing, 0 stale and 2,574 delisted; <code>sync</code> and <code>snapshot</code> leave none. Missing includes rows that changed upstream and were not updated. Part 2 has no result in this version.</p><h3>Caveats</h3><p>The Part 1 files were analysed before the protocol was written. Web crawlers chose their dates, and the last two are 304 days apart. Two registries do not represent all registries. The KEV history was already public, so the registration proves the order of the steps, not that nobody had seen the data. <code>snapshot</code> matches the source by construction and would also copy a truncated file.</p><h3>Contents</h3><p>The protocol, the nine source files with a manifest of origins and SHA-256 hashes, the list of KEV commits, the scripts (<code>replay.py</code>, <code>fetch.py</code>, <code>validate_schema.py</code>), the tests, and all counts in <code>results/analysis.json</code>.</p><h3>Reuse</h3><p><code>uv run python replay.py</code> rebuilds the results offline in a few seconds, with the Python standard library only. Code and documentation are under Apache-2.0. The permit data is from the Office de la protection du consommateur, via Données Québec, under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, unmodified apart from compression. The KEV catalog is CC0 and is not included in this version. This study is independent of CISA and is not endorsed by it.</p>",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "Apache-2.0",
-  "version": "{{VERSION}}",
-  "publication_date": "{{RELEASE_DATE}}",
+  "version": "0.1.0",
+  "publication_date": "2026-12-27",
+  "language": "eng",
   "creators": [
     {
-      "name": "{{AUTHOR_FAMILY_NAMES}}, {{AUTHOR_GIVEN_NAMES}}",
-      "orcid": "{{ORCID}}"
+      "name": "Clouâtre, Hugues",
+      "affiliation": "Université de Bordeaux",
+      "orcid": "0009-0002-4291-1999"
     }
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/clouatre-labs/{{REPO_NAME}}",
-      "relation": "isIdenticalTo",
+      "identifier": "https://github.com/clouatre-labs/idempotent-import-exhibit",
+      "relation": "isSupplementTo",
       "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/clouatre-labs/idempotent-import-exhibit/releases/tag/v0.1.0",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://www.donneesquebec.ca/recherche/dataset/liste-des-permis-actifs",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/cisagov/kev-data",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
     }
   ],
   "keywords": [
-    "llm-agents",
-    "pre-registered-experiment",
-    "reproducibility",
-    "llm-evaluation"
+    "idempotency",
+    "data-import",
+    "upsert",
+    "data-synchronization",
+    "data-quality",
+    "sqlite",
+    "open-data",
+    "public-registry",
+    "preregistration",
+    "reproducibility"
   ],
   "custom": {
-    "code:codeRepository": "https://github.com/clouatre-labs/{{REPO_NAME}}"
+    "code:codeRepository": "https://github.com/clouatre-labs/idempotent-import-exhibit"
   }
 }

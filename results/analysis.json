@@ -1,0 +1,434 @@
+{
+  "opc": {
+    "columns": [
+      "NO_PERMIS",
+      "CATEGORIE_PERMIS",
+      "NOM_COMMERCANT",
+      "NEQ",
+      "ETABLISSEMENT_SUFFIXE",
+      "ETABLISSEMENT_APP",
+      "ETABLISSEMENT_NO",
+      "ETABLISSEMENT_RUE",
+      "ETABLISSEMENT_CODE_POSTAL",
+      "ETABLISSEMENT_VILLE",
+      "ETABLISSEMENT_PROVINCE",
+      "AUTRES_NOMS"
+    ],
+    "columns_excluded": [],
+    "runs": {
+      "all_versions": {
+        "ignore": [
+          {
+            "delisted": 0,
+            "missing": 707,
+            "rows": 8936,
+            "stale": 0,
+            "version_date": "2024-02-14"
+          },
+          {
+            "delisted": 425,
+            "missing": 1164,
+            "rows": 9448,
+            "stale": 447,
+            "version_date": "2024-08-22"
+          },
+          {
+            "delisted": 1155,
+            "missing": 1770,
+            "rows": 10229,
+            "stale": 1044,
+            "version_date": "2025-06-10"
+          },
+          {
+            "delisted": 1318,
+            "missing": 1842,
+            "rows": 10417,
+            "stale": 1120,
+            "version_date": "2025-08-16"
+          },
+          {
+            "delisted": 1410,
+            "missing": 1894,
+            "rows": 10539,
+            "stale": 1172,
+            "version_date": "2025-10-03"
+          },
+          {
+            "delisted": 1724,
+            "missing": 2653,
+            "rows": 10883,
+            "stale": 1942,
+            "version_date": "2026-02-05"
+          },
+          {
+            "delisted": 1741,
+            "missing": 2678,
+            "rows": 10929,
+            "stale": 1964,
+            "version_date": "2026-02-22"
+          },
+          {
+            "delisted": 1752,
+            "missing": 2687,
+            "rows": 10940,
+            "stale": 1974,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 2574,
+            "missing": 3043,
+            "rows": 12009,
+            "stale": 2326,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "snapshot": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9643,
+            "stale": 0,
+            "version_date": "2024-02-14"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9740,
+            "stale": 0,
+            "version_date": "2024-08-22"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9800,
+            "stale": 0,
+            "version_date": "2025-06-10"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9821,
+            "stale": 0,
+            "version_date": "2025-08-16"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9851,
+            "stale": 0,
+            "version_date": "2025-10-03"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9870,
+            "stale": 0,
+            "version_date": "2026-02-05"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9902,
+            "stale": 0,
+            "version_date": "2026-02-22"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9901,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 10152,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "sync": [
+          {
+            "delisted": 0,
+            "missing": 1,
+            "rows": 9642,
+            "stale": 0,
+            "version_date": "2024-02-14"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9740,
+            "stale": 0,
+            "version_date": "2024-08-22"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9800,
+            "stale": 0,
+            "version_date": "2025-06-10"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9821,
+            "stale": 0,
+            "version_date": "2025-08-16"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9851,
+            "stale": 0,
+            "version_date": "2025-10-03"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9870,
+            "stale": 0,
+            "version_date": "2026-02-05"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9902,
+            "stale": 0,
+            "version_date": "2026-02-22"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9901,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 10152,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "upsert": [
+          {
+            "delisted": 0,
+            "missing": 707,
+            "rows": 8936,
+            "stale": 0,
+            "version_date": "2024-02-14"
+          },
+          {
+            "delisted": 425,
+            "missing": 717,
+            "rows": 9448,
+            "stale": 0,
+            "version_date": "2024-08-22"
+          },
+          {
+            "delisted": 1155,
+            "missing": 726,
+            "rows": 10229,
+            "stale": 0,
+            "version_date": "2025-06-10"
+          },
+          {
+            "delisted": 1318,
+            "missing": 722,
+            "rows": 10417,
+            "stale": 0,
+            "version_date": "2025-08-16"
+          },
+          {
+            "delisted": 1410,
+            "missing": 722,
+            "rows": 10539,
+            "stale": 0,
+            "version_date": "2025-10-03"
+          },
+          {
+            "delisted": 1724,
+            "missing": 711,
+            "rows": 10883,
+            "stale": 0,
+            "version_date": "2026-02-05"
+          },
+          {
+            "delisted": 1741,
+            "missing": 714,
+            "rows": 10929,
+            "stale": 0,
+            "version_date": "2026-02-22"
+          },
+          {
+            "delisted": 1752,
+            "missing": 713,
+            "rows": 10940,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 2574,
+            "missing": 717,
+            "rows": 12009,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ]
+      },
+      "last_pair": {
+        "ignore": [
+          {
+            "delisted": 0,
+            "missing": 713,
+            "rows": 9188,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 824,
+            "missing": 1412,
+            "rows": 10259,
+            "stale": 695,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "snapshot": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9901,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 10152,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "sync": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 9901,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 10152,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "upsert": [
+          {
+            "delisted": 0,
+            "missing": 713,
+            "rows": 9188,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 824,
+            "missing": 717,
+            "rows": 10259,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ]
+      },
+      "one_file": {
+        "ignore": [
+          {
+            "delisted": 0,
+            "missing": 717,
+            "rows": 9435,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "snapshot": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 10152,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "sync": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 10152,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ],
+        "upsert": [
+          {
+            "delisted": 0,
+            "missing": 717,
+            "rows": 9435,
+            "stale": 0,
+            "version_date": "2026-12-27"
+          }
+        ]
+      }
+    },
+    "versions": [
+      {
+        "distinct_ids": 8936,
+        "rows": 9643,
+        "version_date": "2024-02-14"
+      },
+      {
+        "distinct_ids": 9023,
+        "rows": 9740,
+        "version_date": "2024-08-22"
+      },
+      {
+        "distinct_ids": 9074,
+        "rows": 9800,
+        "version_date": "2025-06-10"
+      },
+      {
+        "distinct_ids": 9099,
+        "rows": 9821,
+        "version_date": "2025-08-16"
+      },
+      {
+        "distinct_ids": 9129,
+        "rows": 9851,
+        "version_date": "2025-10-03"
+      },
+      {
+        "distinct_ids": 9159,
+        "rows": 9870,
+        "version_date": "2026-02-05"
+      },
+      {
+        "distinct_ids": 9188,
+        "rows": 9902,
+        "version_date": "2026-02-22"
+      },
+      {
+        "distinct_ids": 9188,
+        "rows": 9901,
+        "version_date": "2026-02-26"
+      },
+      {
+        "distinct_ids": 9435,
+        "rows": 10152,
+        "version_date": "2026-12-27"
+      }
+    ]
+  }
+}

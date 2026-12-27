@@ -34,8 +34,8 @@ jobs:
       label: ${{ github.event.repository.visibility == 'public' && 'ubuntu-26.04-arm' || 'oci-arm' }}
       reuse: false
 
-  schema-check:
-    name: Schema Check
+  verify:
+    name: Verify
     runs-on: ${{ github.event.repository.visibility == 'public' && 'ubuntu-26.04-arm' || 'oci-arm' }}
     timeout-minutes: 5
     permissions:
@@ -47,17 +47,23 @@ jobs:
           persist-credentials: false
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - name: Validate experiment schemas
+      - name: Unit tests
+        run: uv run --locked python -m unittest -v
+      - name: Schema and manifest checksums
+        run: uv run --locked python validate_schema.py
+      - name: Validate CITATION.cff
+        run: uvx cffconvert@2.0.0 --validate
+      - name: Rebuild analysis.json and compare
         run: |
-          uv run python validate_schema.py --self-test
-          uv run python validate_schema.py
+          uv run --locked --offline python replay.py
+          git diff --exit-code -- results/analysis.json
 
   # Single required aggregate check: add project jobs to `needs` as the repo grows.
   ci-result:
     name: CI Result
     runs-on: ${{ github.event.repository.visibility == 'public' && 'ubuntu-26.04-arm' || 'oci-arm' }}
     timeout-minutes: 2
-    needs: [lint-commits, security-lint, schema-check]
+    needs: [lint-commits, security-lint, verify]
     if: always()
     permissions: {}
     steps:

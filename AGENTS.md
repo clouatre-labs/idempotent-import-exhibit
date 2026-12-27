@@ -2,12 +2,13 @@
 
 ## Project overview
 
-<!-- One paragraph: research question, scope, and dataset overview. -->
+After an import that raises no error, does the database match the source? Four SQL import strategies replay past versions of two public registries: the OPC permit list (Part 1, exploratory) and the CISA KEV catalog (Part 2, registered in `METHODOLOGY.md`). Scripts use the Python standard library only; `matplotlib` is in the `figures` group.
 
 ## Stack & Commands
 
 ```bash
-# test:   uv run python validate_schema.py --self-test && uv run python validate_schema.py
+# test:   uv run python -m unittest && uv run python validate_schema.py
+# build:  uv run python replay.py   # rewrites results/analysis.json; CI compares it
 # lint:   actionlint && zizmor --min-severity medium .github/workflows && bunx markdownlint-cli2 '**/*.md'
 ```
 
@@ -15,7 +16,9 @@
 
 - GPG sign and DCO sign-off every commit: `git commit -S --signoff -m "type(scope): subject"`.
 - Branch from `origin/main`, squash-merge via PR after `CI Result` and `DCO` pass.
-- Commit `protocol.md`, `runner-prompt.md`, and `scorer-prompt.md` before running any experiment.
+- `METHODOLOGY.md` and `data/kev-versions.txt` are frozen at `v0.1.0`; report any later change as a deviation.
+- Do not run `fetch.py` or open any KEV file before `v0.1.0` is public on Zenodo.
+- Use invented rows in tests; name no merchant in any text.
 - Treat all repositories as public: no secrets, API keys, credentials, or PII.
 - Pin all GitHub Actions and reusable workflows to full commit SHAs; validate with `actionlint` and `zizmor --min-severity medium`.
 - Runner policy: private repos run every job on `oci-arm` only; public repos use `ubuntu-26.04-arm` only.
@@ -38,10 +41,10 @@
 
 ## Read before editing
 
-- `METHODOLOGY.md`: pre-registration and blind-scoring contract.
-- `DATA_DICTIONARY.md`: schema for `analysis.json` and `scores.json`.
+- `METHODOLOGY.md`: protocol, hypotheses and decision rules.
+- `DATA_DICTIONARY.md`: format of `manifest.json` and `analysis.json`.
 - `CONTRIBUTING.md`: commits, branches, PR flow.
-- `docs/REPO-STANDARDS.md`: repo-specific artifacts, decisions, post-clone checklist (shared baseline lives in `clouatre-labs/.github`).
+- `docs/REPO-STANDARDS.md`: repo-specific artifacts, decisions, local checks (shared baseline lives in `clouatre-labs/.github`).
 
 ## Issues and pull requests
 

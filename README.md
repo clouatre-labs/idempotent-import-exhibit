@@ -1,58 +1,77 @@
-<p align="center">
-  <a href="https://conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg?style=for-the-badge" height="20"></a>
-  <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template"><img alt="GitHub Template" src="https://img.shields.io/badge/GitHub-Template-blue.svg?style=for-the-badge&logo=github" height="20"></a>
-</p>
+<div align="center">
 
-<h1 align="center">{{REPO_NAME}}</h1>
+# Idempotent Import Exhibit
 
-{{REPO_NAME}} is a template repository for pre-registered LLM experiments. Each experiment is committed before it runs: a protocol, runner prompt, and scorer prompt are fixed in git, results are collected as raw sessions, scoring is performed blind against a rubric, and the analyzed record validates against the schema in [DATA_DICTIONARY.md](DATA_DICTIONARY.md) in CI. This structure makes every reported number traceable to a pre-registered design and reproducible by anyone with repository access.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25695151.svg)](https://doi.org/10.5281/zenodo.25695151)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-## Lifecycle
+</div>
 
-```mermaid
-graph TD
-    A[hypothesis] --> B[pre-register]
-    B --> C[run]
-    C --> D[score]
-    D --> E[analyze]
-    E --> F[paper]
-```
+After an import that raises no error, does the database match the source? This repository replays past versions of two public registries through four import strategies. After each load, it counts the rows that are missing, stale or no longer listed.
 
-The rendered diagram is optional; the Mermaid source above is the canonical artifact and is committed inline in this README.
+## Status
 
-## Experiment Index
+**Part 2 is registered and has not been run.** Part 1 is complete and exploratory, because its files were analysed before the protocol was written. The protocol is in [METHODOLOGY.md](METHODOLOGY.md).
 
-| Slug | Question | Status | Key Result |
-|------|----------|--------|------------|
-| `<slug>` | TODO | planned \| running \| analyzed | TODO |
+## Part 1 results
 
-## Repository Layout
+Each cell gives missing / stale / delisted rows after the last load. The source file, dated 2026-12-27, has 10,152 rows.
 
-- `experiments/` - one directory per pre-registered experiment (see [experiments/README.md](experiments/README.md))
-- `recipe/` - analysis notebooks and scripts that regenerate figures
-- `figures/` - generated figures
-- [METHODOLOGY.md](METHODOLOGY.md) - shared experimental design contract
-- [DATA_DICTIONARY.md](DATA_DICTIONARY.md) - schema for `analysis.json` and `scores.json`
-- [CITATION.cff](CITATION.cff) and `.zenodo.json` - citation metadata
+| Strategy | What it does | One file | Last pair | Nine versions |
+|---|---|---|---|---|
+| `ignore` | keeps the existing row | 717 / 0 / 0 | 1,412 / 695 / 824 | 3,043 / 2,326 / 2,574 |
+| `upsert` | overwrites the existing row | 717 / 0 / 0 | 717 / 0 / 824 | 717 / 0 / 2,574 |
+| `sync` | upserts, then deletes absent keys | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| `snapshot` | deletes all, inserts all | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+- **Missing** rows are in the source and not in the database. A row that changed upstream and was not updated is one of them.
+- **Stale** rows are in the database and not in the source, but their permit is still listed.
+- **Delisted** rows belong to a permit that is no longer listed.
+
+`ignore` and `upsert` use the permit number as key, and one permit can cover several establishments. That alone explains the 717 missing rows. `sync` uses a four-column key. It has 1 missing row after the 2024-02-14 load, because that file holds one exact duplicate row, and 0 after every later load.
+
+Every count, for every load, is in [results/analysis.json](results/analysis.json).
+
+## Datasets
+
+| Part | Registry | Versions | Source | Licence |
+|---|---|---|---|---|
+| 1 | Permits and exemptions in force, Office de la protection du consommateur (OPC) | 9, from 2024-02-14 to 2026-12-27 | [Données Québec](https://www.donneesquebec.ca/recherche/dataset/liste-des-permis-actifs) and the Internet Archive | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 2 | Known Exploited Vulnerabilities catalog (KEV), CISA | 24, from January 2025 to December 2026 | [cisagov/kev-data](https://github.com/cisagov/kev-data) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+The KEV files are not included in this version. [data/kev-versions.txt](data/kev-versions.txt) lists the 24 commits to download.
+
+## Repository layout
+
+- [METHODOLOGY.md](METHODOLOGY.md): protocol, hypotheses, decision rules and limits
+- [DATA_DICTIONARY.md](DATA_DICTIONARY.md): format of the data and result files
+- `data/`: source files, KEV commit list, and a manifest with the origin and hash of each file
+- `replay.py`: the four strategies and the scoring
+- `fetch.py`: downloads the KEV files for Part 2, the only script that uses the network
+- `test_replay.py`: tests on invented rows
+- `validate_schema.py`: checks hashes, row counts and formats
+- `results/analysis.json`: all counts
 
 ## Reproduction
 
-1. Clone the repository and check out the tag matching the release.
-2. Install [uv](https://docs.astral.sh/uv/).
-3. Validate the dataset schema:
+Install [uv](https://docs.astral.sh/uv/) and Python 3.12 or later, clone the repository, then run:
 
-   ```bash
-   uv run python validate_schema.py
-   ```
+```bash
+uv run python replay.py
+uv run python validate_schema.py
+uv run python -m unittest
+```
 
-4. Regenerate figures from the recipes in `recipe/`.
+`replay.py` works offline, takes a few seconds, and rebuilds `results/analysis.json` byte for byte. CI fails if the rebuilt file differs.
 
-Each experiment directory under `experiments/` contains its protocol, runner and scorer prompts, raw sessions, and analysis records, so any result can be traced back to its pre-registered design.
+## Licences
 
-## Citing This Work
+- Code and documentation: [Apache-2.0](LICENSE).
+- OPC data: Office de la protection du consommateur, via Données Québec, CC BY 4.0. The files are unmodified apart from compression.
+- KEV catalog: CC0. This study is independent of CISA and is not endorsed by it.
 
-See [CITATION.cff](CITATION.cff). TODO: fill in authors, version, release date, and DOI before first release.
+## Citation
 
-## Using This Template
+Clouâtre, H. (2026). *Idempotent Import Exhibit: does the database match the source after an import that raises no error?* (Version 0.1.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25695151>
 
-Click **Use this template**, clone locally, and work through the post-clone checklist in [docs/REPO-STANDARDS.md](docs/REPO-STANDARDS.md): replace all `{{...}}` placeholders in this README, [CITATION.cff](CITATION.cff), and `.zenodo.json`. Shared runner policy, branch protection, and golden workflows are covered by the baseline in `clouatre-labs/.github`; issue templates, PR template, labels, and merge settings are inherited from it.
+[CITATION.cff](CITATION.cff) has the same reference in a machine-readable format.

@@ -1,0 +1,73 @@
+{
+  "kev_versions": {
+    "file": "kev-versions.txt",
+    "rows": 24,
+    "sha256": "604479fae0ad7ec3302258cc52085aa17019413ed64df85774a7a4a96c6160b4",
+    "url": "https://github.com/cisagov/kev-data"
+  },
+  "opc": [
+    {
+      "file": "opc-2024-02-14.csv.gz",
+      "rows": 9643,
+      "sha256": "94d6193280c502268a2ec6e105441107320b883e1fc1cb64d804656f2be912d5",
+      "url": "https://web.archive.org/web/20240214123049id_/https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2024-01-18.csv",
+      "version_date": "2024-02-14"
+    },
+    {
+      "file": "opc-2024-08-22.csv.gz",
+      "rows": 9740,
+      "sha256": "5529141bc7dc35ee90a4b9acabd6b94a178f9096d316033e8de92e8224dd13c5",
+      "url": "https://web.archive.org/web/20240823005451id_/https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2024-08-22.csv",
+      "version_date": "2024-08-22"
+    },
+    {
+      "file": "opc-2025-06-10.csv.gz",
+      "rows": 9800,
+      "sha256": "bfe3e0cff7d20f9da38d64735445847aa16e5a2d9f3b2bf72206b81af1980cab",
+      "url": "https://web.archive.org/web/20250627170742id_/https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2024-05-28.csv",
+      "version_date": "2025-06-10"
+    },
+    {
+      "file": "opc-2025-08-16.csv.gz",
+      "rows": 9821,
+      "sha256": "b15e74557058e415767522ba4054b7e4269dcfc394fd6f0971596bcb238c978f",
+      "url": "https://web.archive.org/web/20250816175603id_/https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2025-08-16.csv",
+      "version_date": "2025-08-16"
+    },
+    {
+      "file": "opc-2025-10-03.csv.gz",
+      "rows": 9851,
+      "sha256": "2d383a42eedb27d678e553440b23a1db1335eecd645aa5f8d42dd42e4ac11a4c",
+      "url": "https://web.archive.org/web/20251003154921id_/https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2025-10-03.csv",
+      "version_date": "2025-10-03"
+    },
+    {
+      "file": "opc-2026-02-05.csv.gz",
+      "rows": 9870,
+      "sha256": "2aa3fa1e92f62e2d7d2442875a3a63ce80f6e122ca78ebe0c624048cbd77a6b1",
+      "url": "https://web.archive.org/web/20260205173858id_/https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2026-02-03.csv",
+      "version_date": "2026-02-05"
+    },
+    {
+      "file": "opc-2026-02-22.csv.gz",
+      "rows": 9902,
+      "sha256": "3d688e77b4e2f48a5f4fadf1cee4447c041b7b4612b87142ccfbe64fe6c60929",
+      "url": "https://web.archive.org/web/20260222181804id_/https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2026-02-22.csv",
+      "version_date": "2026-02-22"
+    },
+    {
+      "file": "opc-2026-02-26.csv.gz",
+      "rows": 9901,
+      "sha256": "7e426ae56a4e9f9a65ee0027577c1bfc2c4f4d5dae9c677b61002e1e38aefe8b",
+      "url": "https://web.archive.org/web/20260227024437id_/https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2026-02-26.csv",
+      "version_date": "2026-02-26"
+    },
+    {
+      "file": "opc-2026-12-27.csv.gz",
+      "rows": 10152,
+      "sha256": "18e6cd18d916d136110d91f020ac1185b54939be730f00b20054c485f27ab38e",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/8f071f70-04ed-4ce0-9d88-f3e11e6abeb5/resource/c40c7af7-4a27-4272-be91-208994c67b7b/download/opc-permis-actif-2026-12-27.csv",
+      "version_date": "2026-12-27"
+    }
+  ]
+}
