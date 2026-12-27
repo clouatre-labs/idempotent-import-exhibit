@@ -9,7 +9,7 @@
 
 </div>
 
-After an import that raises no error, does the database match the source? This repository replays past versions of two public registries through four import strategies. After each load, it counts the rows that are missing, stale or no longer listed (delisted). **Outcome: not with every strategy. After the last version of both registries, only the two strategies that also delete absent rows, `sync` and `snapshot`, match the source.** After nine versions of a Quebec permit list, `ignore` leaves 3,043 rows missing, 2,326 stale and 2,574 delisted, against a source of 10,152 rows. `upsert` leaves 717 missing and 2,574 delisted. After 24 versions of the CISA Known Exploited Vulnerabilities catalog (KEV), `ignore` holds 227 stale rows and `upsert` holds 1 delisted row.
+After an import that raises no error, does the database match the source? This repository replays past versions of two public registries through four import strategies. After each load, it counts the rows that are missing, stale or no longer listed (delisted). **Outcome: not with every strategy. After the last version of both registries, only the two strategies that also delete absent rows, `sync` and `snapshot`, match the source.** After nine versions of a Quebec permit list, `ignore` has no exact match for 3,043 of the 10,152 source rows, including 2,326 that it holds in an outdated form, and it keeps 2,574 rows that are no longer listed. `upsert` misses 717 and keeps the same 2,574. After 24 versions of the CISA Known Exploited Vulnerabilities catalog (KEV), `ignore` holds 227 stale rows and `upsert` holds 1 delisted row.
 
 ## Status
 
@@ -35,6 +35,8 @@ After an import that raises no error, does the database match the source? This r
 - **Missing** rows are in the source and not in the database. This includes a row that changed upstream and was not updated.
 - **Stale** rows are in the database and not in the source, but their permit or CVE is still listed.
 - **Delisted** rows belong to a permit or CVE that is no longer listed.
+
+A changed row counts once as missing, for its current version, and once as stale, for the version still stored. Do not add the two.
 
 ## Data
 
@@ -117,7 +119,7 @@ One permit can cover several establishments, so the permit number is not a uniqu
 | `sync` | 1,867 | 0 | 0 | 0 |
 | `snapshot` | 1,867 | 0 | 0 | 0 |
 
-For 100 CVEs still listed, `ignore` holds an outdated `knownRansomwareCampaignUse`, the field that changes patching priority.
+For 100 CVEs still listed, `ignore` holds an outdated `knownRansomwareCampaignUse`, a field that can inform patching priority.
 
 *Table 4: Registered hypotheses, verdicts and decisions (`results/findings.md`).*
 
