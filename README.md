@@ -17,16 +17,11 @@ After an import that raises no error, does the database match the source? This r
 
 ## Pipeline
 
-```mermaid
-graph TD
-    protocol["Protocol and 24 KEV commits<br/>archived in v0.1.0"] --> fetch["fetch.py<br/>downloads the KEV files"]
-    opc["9 OPC versions"] --> data["data/<br/>33 files, manifest with SHA-256"]
-    fetch --> data
-    data --> replay["replay.py<br/>4 strategies, scored after each load"]
-    replay --> analysis["results/analysis.json"]
-    analysis --> figures["figures/"]
-    analysis --> findings["results/findings.md"]
-```
+<p align="center">
+  <img alt="Flow diagram: each version of a registry is loaded by four strategies, ignore, upsert, sync and snapshot, each into its own database. Each database is then compared with the file, the missing, stale and delisted rows are counted, and the next version is loaded." src="docs/diagrams/pipeline.svg" width="560">
+</p>
+
+*How `replay.py` scores the strategies: 9 OPC versions, then 24 KEV versions, with a separate database for each strategy and registry. Source: `docs/diagrams/pipeline.mmd`.*
 
 ## Strategies and counts
 
@@ -166,6 +161,7 @@ For 100 CVEs still listed, `ignore` holds an outdated `knownRansomwareCampaignUs
 - `results/analysis.json`: every count, for every load
 - `data/`: source files, KEV commit list, and a manifest with the origin and hash of each file
 - `figures/`: one script and one PNG per figure
+- `docs/diagrams/`: Mermaid source and rendered SVG of the pipeline diagram
 - `replay.py`: the four strategies and the scoring
 - `fetch.py`: downloads the KEV files, the only script that uses the network
 - `test_replay.py`: tests on invented rows

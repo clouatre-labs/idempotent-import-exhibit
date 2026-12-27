@@ -1,0 +1,11 @@
+graph TD
+    FILE[Load the next version] --> IGNORE[ignore]
+    FILE --> UPSERT[upsert]
+    FILE --> SYNC[sync]
+    FILE --> SNAPSHOT[snapshot]
+    IGNORE --> COMPARE[Compare each database with the file]
+    UPSERT --> COMPARE
+    SYNC --> COMPARE
+    SNAPSHOT --> COMPARE
+    COMPARE --> COUNTS[Count missing, stale and delisted rows]
+    COUNTS --> FILE
