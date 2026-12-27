@@ -1,4 +1,222 @@
 {
+  "kev": [
+    {
+      "commit": "49c9495366c4e9b9abc9db85f91657d8bb9a0be2",
+      "file": "kev-2025-01-29.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:42+00:00",
+      "rows": 1253,
+      "sha256": "53e9105629f3ddd70f3282710f08a084ac9abb75e985d3fc3f9964487cb3f691",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/49c9495366c4e9b9abc9db85f91657d8bb9a0be2/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-01-29"
+    },
+    {
+      "commit": "d89d7ce7232db26c60f7dd03d290cf1f0d8f1876",
+      "file": "kev-2025-02-26.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:42+00:00",
+      "rows": 1280,
+      "sha256": "c194fa5a95df7279da191c9ab58394f7994fc20a18c54cc2ad07e0784f850307",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/d89d7ce7232db26c60f7dd03d290cf1f0d8f1876/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-02-26"
+    },
+    {
+      "commit": "6ff2cc19002acfb5d9214f4ee9bc428640c5084a",
+      "file": "kev-2025-03-31.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:43+00:00",
+      "rows": 1312,
+      "sha256": "35823149b421051320c6849cc90c1de55ad63c6f40684dae58b5bf80640db206",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/6ff2cc19002acfb5d9214f4ee9bc428640c5084a/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-03-31"
+    },
+    {
+      "commit": "d118e826468eb578449a5fd4a138870a50c7d459",
+      "file": "kev-2025-04-29.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:43+00:00",
+      "rows": 1327,
+      "sha256": "2012b9eae5f2cb536e1af9cd483807982a2b1b64c4c7bb520aef3846526accc9",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/d118e826468eb578449a5fd4a138870a50c7d459/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-04-29"
+    },
+    {
+      "commit": "5e51cd844924eca59865154fa1eaf0aa6998e28b",
+      "file": "kev-2025-05-22.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:43+00:00",
+      "rows": 1352,
+      "sha256": "66bc82c042e223dc78438f83d9d56488c934b1c177fc7ab91a6775144ed5c00c",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/5e51cd844924eca59865154fa1eaf0aa6998e28b/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-05-22"
+    },
+    {
+      "commit": "1e48dddfc5c6442ee11ee924d7ace33cae945393",
+      "file": "kev-2025-06-25.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:43+00:00",
+      "rows": 1370,
+      "sha256": "570c9b176ccff9c5975ea665d1e21b28adf0c5fd00529b9676c7062264121bc8",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/1e48dddfc5c6442ee11ee924d7ace33cae945393/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-06-25"
+    },
+    {
+      "commit": "0cca62ed469c333a45760beeaf35fcc53352aedd",
+      "file": "kev-2025-07-28.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:44+00:00",
+      "rows": 1391,
+      "sha256": "467f84daa862112db5af7a655a4d832b3c6b42958a63443e27b12461656b6ba8",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/0cca62ed469c333a45760beeaf35fcc53352aedd/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-07-28"
+    },
+    {
+      "commit": "9d28701f99f7652a1a467353082ea733f048adcf",
+      "file": "kev-2025-08-29.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:44+00:00",
+      "rows": 1406,
+      "sha256": "28ab634c67f3495122d57df1e26c5c1bc282a113eb474ae58bd5bfd820b190fe",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/9d28701f99f7652a1a467353082ea733f048adcf/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-08-29"
+    },
+    {
+      "commit": "a984003fa38d3032d66e344332368f937cb5be7b",
+      "file": "kev-2025-09-30.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:44+00:00",
+      "rows": 1422,
+      "sha256": "2fa00268f68b03ad277bea876e39642033eabf34812ec0425306690d4fcd669b",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/a984003fa38d3032d66e344332368f937cb5be7b/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-09-30"
+    },
+    {
+      "commit": "b3d2b729205c5cd1e4249bc3b144ea5027533e52",
+      "file": "kev-2025-10-30.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:45+00:00",
+      "rows": 1453,
+      "sha256": "c1254dce3630293fc635ca1f1d5ad27d5094729a788466b4325d8341cff95417",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/b3d2b729205c5cd1e4249bc3b144ea5027533e52/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-10-30"
+    },
+    {
+      "commit": "8a5f127ed4e5f4aaa6bbd4226d43553c8e069512",
+      "file": "kev-2025-11-28.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:45+00:00",
+      "rows": 1464,
+      "sha256": "f3e44458ed992ea90528e6d43deaff5d93245bf57fa93352723767f6ac114d50",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/8a5f127ed4e5f4aaa6bbd4226d43553c8e069512/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-11-28"
+    },
+    {
+      "commit": "7b6be08055a42cf238a080745a3a2ff9f7e43ac5",
+      "file": "kev-2025-12-29.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:45+00:00",
+      "rows": 1484,
+      "sha256": "cb74580fe07f6f257afadd59e54b97eec11042f4573b50447aa19c3e4ad84c1e",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/7b6be08055a42cf238a080745a3a2ff9f7e43ac5/known_exploited_vulnerabilities.csv",
+      "version_date": "2025-12-29"
+    },
+    {
+      "commit": "349cf84024ee164beed849d18d1f91a2f5ddef46",
+      "file": "kev-2026-01-29.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:46+00:00",
+      "rows": 1501,
+      "sha256": "845ee3c02085a07294834eb099afc78247d05d622a6119c6907a1f353b21c67f",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/349cf84024ee164beed849d18d1f91a2f5ddef46/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-01-29"
+    },
+    {
+      "commit": "d280c434a57d12a3cc58962f2cdef46a7e34e6fd",
+      "file": "kev-2026-02-26.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:46+00:00",
+      "rows": 1529,
+      "sha256": "be904edf101f4127b110501904f175c0640b0fe6c9b5325e1d8be31e9f62147e",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/d280c434a57d12a3cc58962f2cdef46a7e34e6fd/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-02-26"
+    },
+    {
+      "commit": "6fe63a2e8d9be004dae532d8ce94aeb56f716e11",
+      "file": "kev-2026-03-30.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:46+00:00",
+      "rows": 1555,
+      "sha256": "5989428bdf7b5ba4a12343404fd01aec42cf47f0feb3c593bf2e07b508c01254",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/6fe63a2e8d9be004dae532d8ce94aeb56f716e11/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-03-30"
+    },
+    {
+      "commit": "bf15ab05afc03b663dd50f3b66aa296ffa9283cb",
+      "file": "kev-2026-04-30.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:46+00:00",
+      "rows": 1586,
+      "sha256": "a14714249e216f5d5df5a69df52731689d8beb44572b385c672e5c02561cd4a4",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/bf15ab05afc03b663dd50f3b66aa296ffa9283cb/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-04-30"
+    },
+    {
+      "commit": "007244bea3548e03e14f2c9d469cb3d657108570",
+      "file": "kev-2026-05-29.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:47+00:00",
+      "rows": 1607,
+      "sha256": "446509ce646334a076be58b4f869e429617b51037a9a0be79028a62763f36b35",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/007244bea3548e03e14f2c9d469cb3d657108570/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-05-29"
+    },
+    {
+      "commit": "7fcbb76620344f15c91411e287fc1ca15e1cefea",
+      "file": "kev-2026-06-29.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:47+00:00",
+      "rows": 1630,
+      "sha256": "2bf7b45aac1dd9efeaeb6c79592e8d5b07eab66a431962aa215c24387da55a46",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/7fcbb76620344f15c91411e287fc1ca15e1cefea/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-06-29"
+    },
+    {
+      "commit": "9da75eecf25254b6fd7691eaa9942da4ef3244df",
+      "file": "kev-2026-07-27.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:47+00:00",
+      "rows": 1655,
+      "sha256": "e9a3a5412b0d714931ffbd8114e3784519a003ce473d9db5bd382f739d6b4a24",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/9da75eecf25254b6fd7691eaa9942da4ef3244df/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-07-27"
+    },
+    {
+      "commit": "9d5557b3a39b61ad340a89a4218dce5295bdde15",
+      "file": "kev-2026-08-31.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:48+00:00",
+      "rows": 1687,
+      "sha256": "23082829fa639537726ba48faece9b0bc32698ebeda41d0b926535e45205c73b",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/9d5557b3a39b61ad340a89a4218dce5295bdde15/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-08-31"
+    },
+    {
+      "commit": "a0c559f6c53d970e5f196044ef9c50936bbc0e26",
+      "file": "kev-2026-09-30.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:48+00:00",
+      "rows": 1730,
+      "sha256": "475ecb11cffd536a4f29b9068333e9cf9f80ccafb7228bd7db6660a26b7ee24a",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/a0c559f6c53d970e5f196044ef9c50936bbc0e26/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-09-30"
+    },
+    {
+      "commit": "7ccba8e1223ccec82d12c7736bf3fae11e5bee86",
+      "file": "kev-2026-10-30.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:48+00:00",
+      "rows": 1766,
+      "sha256": "9fdbdf9f7a95355c7afe34e86f209e84f51d7fe67b5eb496475fe860b399e6d8",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/7ccba8e1223ccec82d12c7736bf3fae11e5bee86/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-10-30"
+    },
+    {
+      "commit": "2e72167134c741e68926dacbbb632ab543b28f13",
+      "file": "kev-2026-11-28.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:49+00:00",
+      "rows": 1808,
+      "sha256": "eff1a8fc77fc2f6f59f06497e4d53101b19046dd868068ac946b8b7c58e0294d",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/2e72167134c741e68926dacbbb632ab543b28f13/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-11-28"
+    },
+    {
+      "commit": "2907ab2297f5f3350e92cc0e1359bcc703371a57",
+      "file": "kev-2026-12-23.csv.gz",
+      "retrieved_at": "2026-12-27T18:50:49+00:00",
+      "rows": 1867,
+      "sha256": "281918204dbb1744c4a4d64240a64880f6555de2649aa2e78e882ac88aec7431",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/2907ab2297f5f3350e92cc0e1359bcc703371a57/known_exploited_vulnerabilities.csv",
+      "version_date": "2026-12-23"
+    }
+  ],
   "kev_versions": {
     "file": "kev-versions.txt",
     "rows": 24,

@@ -1,4 +1,830 @@
 {
+  "kev": {
+    "columns": [
+      "cveID",
+      "vendorProject",
+      "product",
+      "vulnerabilityName",
+      "dateAdded",
+      "shortDescription",
+      "requiredAction",
+      "dueDate",
+      "knownRansomwareCampaignUse",
+      "notes",
+      "cwes"
+    ],
+    "columns_excluded": [
+      "forensicTriage"
+    ],
+    "ignore_outdated_ransomware_cves": 100,
+    "rejected": [],
+    "runs": {
+      "all_versions": {
+        "ignore": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1253,
+            "stale": 0,
+            "version_date": "2025-01-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 12,
+            "rows": 1280,
+            "stale": 12,
+            "version_date": "2025-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 21,
+            "rows": 1312,
+            "stale": 21,
+            "version_date": "2025-03-31"
+          },
+          {
+            "delisted": 0,
+            "missing": 28,
+            "rows": 1327,
+            "stale": 28,
+            "version_date": "2025-04-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 48,
+            "rows": 1352,
+            "stale": 48,
+            "version_date": "2025-05-22"
+          },
+          {
+            "delisted": 1,
+            "missing": 56,
+            "rows": 1371,
+            "stale": 56,
+            "version_date": "2025-06-25"
+          },
+          {
+            "delisted": 1,
+            "missing": 58,
+            "rows": 1392,
+            "stale": 58,
+            "version_date": "2025-07-28"
+          },
+          {
+            "delisted": 1,
+            "missing": 62,
+            "rows": 1407,
+            "stale": 62,
+            "version_date": "2025-08-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 63,
+            "rows": 1423,
+            "stale": 63,
+            "version_date": "2025-09-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 70,
+            "rows": 1454,
+            "stale": 70,
+            "version_date": "2025-10-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 72,
+            "rows": 1465,
+            "stale": 72,
+            "version_date": "2025-11-28"
+          },
+          {
+            "delisted": 1,
+            "missing": 89,
+            "rows": 1485,
+            "stale": 89,
+            "version_date": "2025-12-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 93,
+            "rows": 1502,
+            "stale": 93,
+            "version_date": "2026-01-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 96,
+            "rows": 1530,
+            "stale": 96,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 1,
+            "missing": 96,
+            "rows": 1556,
+            "stale": 96,
+            "version_date": "2026-03-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 99,
+            "rows": 1587,
+            "stale": 99,
+            "version_date": "2026-04-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 105,
+            "rows": 1608,
+            "stale": 105,
+            "version_date": "2026-05-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 106,
+            "rows": 1631,
+            "stale": 106,
+            "version_date": "2026-06-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 110,
+            "rows": 1656,
+            "stale": 110,
+            "version_date": "2026-07-27"
+          },
+          {
+            "delisted": 1,
+            "missing": 130,
+            "rows": 1688,
+            "stale": 130,
+            "version_date": "2026-08-31"
+          },
+          {
+            "delisted": 1,
+            "missing": 138,
+            "rows": 1731,
+            "stale": 138,
+            "version_date": "2026-09-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 141,
+            "rows": 1767,
+            "stale": 141,
+            "version_date": "2026-10-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 206,
+            "rows": 1809,
+            "stale": 206,
+            "version_date": "2026-11-28"
+          },
+          {
+            "delisted": 1,
+            "missing": 227,
+            "rows": 1868,
+            "stale": 227,
+            "version_date": "2026-12-23"
+          }
+        ],
+        "snapshot": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1253,
+            "stale": 0,
+            "version_date": "2025-01-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1280,
+            "stale": 0,
+            "version_date": "2025-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1312,
+            "stale": 0,
+            "version_date": "2025-03-31"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1327,
+            "stale": 0,
+            "version_date": "2025-04-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1352,
+            "stale": 0,
+            "version_date": "2025-05-22"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1370,
+            "stale": 0,
+            "version_date": "2025-06-25"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1391,
+            "stale": 0,
+            "version_date": "2025-07-28"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1406,
+            "stale": 0,
+            "version_date": "2025-08-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1422,
+            "stale": 0,
+            "version_date": "2025-09-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1453,
+            "stale": 0,
+            "version_date": "2025-10-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1464,
+            "stale": 0,
+            "version_date": "2025-11-28"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1484,
+            "stale": 0,
+            "version_date": "2025-12-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1501,
+            "stale": 0,
+            "version_date": "2026-01-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1529,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1555,
+            "stale": 0,
+            "version_date": "2026-03-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1586,
+            "stale": 0,
+            "version_date": "2026-04-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1607,
+            "stale": 0,
+            "version_date": "2026-05-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1630,
+            "stale": 0,
+            "version_date": "2026-06-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1655,
+            "stale": 0,
+            "version_date": "2026-07-27"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1687,
+            "stale": 0,
+            "version_date": "2026-08-31"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1730,
+            "stale": 0,
+            "version_date": "2026-09-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1766,
+            "stale": 0,
+            "version_date": "2026-10-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1808,
+            "stale": 0,
+            "version_date": "2026-11-28"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1867,
+            "stale": 0,
+            "version_date": "2026-12-23"
+          }
+        ],
+        "sync": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1253,
+            "stale": 0,
+            "version_date": "2025-01-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1280,
+            "stale": 0,
+            "version_date": "2025-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1312,
+            "stale": 0,
+            "version_date": "2025-03-31"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1327,
+            "stale": 0,
+            "version_date": "2025-04-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1352,
+            "stale": 0,
+            "version_date": "2025-05-22"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1370,
+            "stale": 0,
+            "version_date": "2025-06-25"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1391,
+            "stale": 0,
+            "version_date": "2025-07-28"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1406,
+            "stale": 0,
+            "version_date": "2025-08-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1422,
+            "stale": 0,
+            "version_date": "2025-09-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1453,
+            "stale": 0,
+            "version_date": "2025-10-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1464,
+            "stale": 0,
+            "version_date": "2025-11-28"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1484,
+            "stale": 0,
+            "version_date": "2025-12-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1501,
+            "stale": 0,
+            "version_date": "2026-01-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1529,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1555,
+            "stale": 0,
+            "version_date": "2026-03-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1586,
+            "stale": 0,
+            "version_date": "2026-04-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1607,
+            "stale": 0,
+            "version_date": "2026-05-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1630,
+            "stale": 0,
+            "version_date": "2026-06-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1655,
+            "stale": 0,
+            "version_date": "2026-07-27"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1687,
+            "stale": 0,
+            "version_date": "2026-08-31"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1730,
+            "stale": 0,
+            "version_date": "2026-09-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1766,
+            "stale": 0,
+            "version_date": "2026-10-30"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1808,
+            "stale": 0,
+            "version_date": "2026-11-28"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1867,
+            "stale": 0,
+            "version_date": "2026-12-23"
+          }
+        ],
+        "upsert": [
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1253,
+            "stale": 0,
+            "version_date": "2025-01-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1280,
+            "stale": 0,
+            "version_date": "2025-02-26"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1312,
+            "stale": 0,
+            "version_date": "2025-03-31"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1327,
+            "stale": 0,
+            "version_date": "2025-04-29"
+          },
+          {
+            "delisted": 0,
+            "missing": 0,
+            "rows": 1352,
+            "stale": 0,
+            "version_date": "2025-05-22"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1371,
+            "stale": 0,
+            "version_date": "2025-06-25"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1392,
+            "stale": 0,
+            "version_date": "2025-07-28"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1407,
+            "stale": 0,
+            "version_date": "2025-08-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1423,
+            "stale": 0,
+            "version_date": "2025-09-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1454,
+            "stale": 0,
+            "version_date": "2025-10-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1465,
+            "stale": 0,
+            "version_date": "2025-11-28"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1485,
+            "stale": 0,
+            "version_date": "2025-12-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1502,
+            "stale": 0,
+            "version_date": "2026-01-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1530,
+            "stale": 0,
+            "version_date": "2026-02-26"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1556,
+            "stale": 0,
+            "version_date": "2026-03-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1587,
+            "stale": 0,
+            "version_date": "2026-04-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1608,
+            "stale": 0,
+            "version_date": "2026-05-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1631,
+            "stale": 0,
+            "version_date": "2026-06-29"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1656,
+            "stale": 0,
+            "version_date": "2026-07-27"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1688,
+            "stale": 0,
+            "version_date": "2026-08-31"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1731,
+            "stale": 0,
+            "version_date": "2026-09-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1767,
+            "stale": 0,
+            "version_date": "2026-10-30"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1809,
+            "stale": 0,
+            "version_date": "2026-11-28"
+          },
+          {
+            "delisted": 1,
+            "missing": 0,
+            "rows": 1868,
+            "stale": 0,
+            "version_date": "2026-12-23"
+          }
+        ]
+      }
+    },
+    "versions": [
+      {
+        "distinct_ids": 1253,
+        "rows": 1253,
+        "version_date": "2025-01-29"
+      },
+      {
+        "distinct_ids": 1280,
+        "rows": 1280,
+        "version_date": "2025-02-26"
+      },
+      {
+        "distinct_ids": 1312,
+        "rows": 1312,
+        "version_date": "2025-03-31"
+      },
+      {
+        "distinct_ids": 1327,
+        "rows": 1327,
+        "version_date": "2025-04-29"
+      },
+      {
+        "distinct_ids": 1352,
+        "rows": 1352,
+        "version_date": "2025-05-22"
+      },
+      {
+        "distinct_ids": 1370,
+        "rows": 1370,
+        "version_date": "2025-06-25"
+      },
+      {
+        "distinct_ids": 1391,
+        "rows": 1391,
+        "version_date": "2025-07-28"
+      },
+      {
+        "distinct_ids": 1406,
+        "rows": 1406,
+        "version_date": "2025-08-29"
+      },
+      {
+        "distinct_ids": 1422,
+        "rows": 1422,
+        "version_date": "2025-09-30"
+      },
+      {
+        "distinct_ids": 1453,
+        "rows": 1453,
+        "version_date": "2025-10-30"
+      },
+      {
+        "distinct_ids": 1464,
+        "rows": 1464,
+        "version_date": "2025-11-28"
+      },
+      {
+        "distinct_ids": 1484,
+        "rows": 1484,
+        "version_date": "2025-12-29"
+      },
+      {
+        "distinct_ids": 1501,
+        "rows": 1501,
+        "version_date": "2026-01-29"
+      },
+      {
+        "distinct_ids": 1529,
+        "rows": 1529,
+        "version_date": "2026-02-26"
+      },
+      {
+        "distinct_ids": 1555,
+        "rows": 1555,
+        "version_date": "2026-03-30"
+      },
+      {
+        "distinct_ids": 1586,
+        "rows": 1586,
+        "version_date": "2026-04-30"
+      },
+      {
+        "distinct_ids": 1607,
+        "rows": 1607,
+        "version_date": "2026-05-29"
+      },
+      {
+        "distinct_ids": 1630,
+        "rows": 1630,
+        "version_date": "2026-06-29"
+      },
+      {
+        "distinct_ids": 1655,
+        "rows": 1655,
+        "version_date": "2026-07-27"
+      },
+      {
+        "distinct_ids": 1687,
+        "rows": 1687,
+        "version_date": "2026-08-31"
+      },
+      {
+        "distinct_ids": 1730,
+        "rows": 1730,
+        "version_date": "2026-09-30"
+      },
+      {
+        "distinct_ids": 1766,
+        "rows": 1766,
+        "version_date": "2026-10-30"
+      },
+      {
+        "distinct_ids": 1808,
+        "rows": 1808,
+        "version_date": "2026-11-28"
+      },
+      {
+        "distinct_ids": 1867,
+        "rows": 1867,
+        "version_date": "2026-12-23"
+      }
+    ]
+  },
   "opc": {
     "columns": [
       "NO_PERMIS",
