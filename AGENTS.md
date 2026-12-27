@@ -17,7 +17,6 @@ After an import that raises no error, does the database match the source? Four S
 - GPG sign and DCO sign-off every commit: `git commit -S --signoff -m "type(scope): subject"`.
 - Branch from `origin/main`, squash-merge via PR after `CI Result` and `DCO` pass.
 - `METHODOLOGY.md` and `data/kev-versions.txt` are frozen at `v0.1.0`; report any later change as a deviation.
-- Do not run `fetch.py` or open any KEV file before `v0.1.0` is public on Zenodo.
 - Use invented rows in tests; name no merchant in any text.
 - Treat all repositories as public: no secrets, API keys, credentials, or PII.
 - Pin all GitHub Actions and reusable workflows to full commit SHAs; validate with `actionlint` and `zizmor --min-severity medium`.
