@@ -197,4 +197,4 @@ uv run --group figures python figures/fig3-kev-drift.py
 
 Clouâtre, H. (2026). *Idempotent Import Exhibit: only imports that also delete absent rows still match a registry after it changes* (Version 1.0.0) [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25695150>
 
-This DOI covers all versions. [CITATION.cff](CITATION.cff) has the same reference in a machine-readable format.
+This DOI covers all versions. [CITATION.cff](CITATION.cff) has the same reference in a machine-readable format. The work is written up at [Data Import Validation: Row Count Off by 1, 100 Flags Stale](https://clouatre.ca/posts/data-import-validation-row-counts/).
