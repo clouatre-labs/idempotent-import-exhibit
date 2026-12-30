@@ -2,7 +2,7 @@
 
 After an import that raises no error, does the database match the source? Not with every strategy. After the last version of both registries, only `sync` and `snapshot`, the strategies that also delete absent rows, match the source. `ignore` leaves stale rows in both registries. `ignore` and `upsert` leave delisted rows in both.
 
-Every count is in [analysis.json](analysis.json). The definitions and the decision rules are in [METHODOLOGY.md](../METHODOLOGY.md).
+Every count is in [analysis.json](analysis.json). The definitions and the decision rules are in [METHODOLOGY.md](../METHODOLOGY.md). A changed row counts once as missing, for its current version, and once as stale, for the version still stored. Do not add the two.
 
 ## Timeline
 
